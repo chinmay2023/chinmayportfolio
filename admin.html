@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>Portfolio Editor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 font-sans">
+  <main class="max-w-4xl mx-auto px-5 py-10">
+    <a href="/" class="text-teal-400 text-sm">← View portfolio</a>
+    <h1 class="text-3xl font-bold mt-5">Portfolio editor</h1>
+    <p class="text-slate-400 mt-2">Sign in with the owner email to edit your public portfolio.</p>
+    <p id="status" role="status" class="my-5 text-sm text-teal-300"></p>
+    <form id="login" class="max-w-md space-y-3 mt-6">
+      <label class="block text-sm">Email<input name="email" type="email" required class="block w-full mt-1 rounded-lg bg-slate-900 border border-slate-700 p-3"></label>
+      <label class="block text-sm">Password<input name="password" type="password" required class="block w-full mt-1 rounded-lg bg-slate-900 border border-slate-700 p-3"></label>
+      <button class="rounded-lg bg-teal-400 text-slate-950 font-semibold px-5 py-3">Sign in</button>
+      <button id="reset-password" type="button" class="text-teal-300 underline ml-3">Forgot password?</button>
+    </form>
+    <section id="editor" class="hidden mt-8 space-y-8">
+      <div class="flex justify-between items-center"><p id="signed-in" class="text-sm text-slate-400"></p><button id="sign-out" class="text-sm text-teal-300 underline">Sign out</button></div>
+      <form id="profile-form" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 space-y-4">
+        <h2 class="text-xl font-semibold">Profile</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="text-sm">Name<input name="name" class="admin-input"></label>
+          <label class="text-sm">Professional title<input name="title" class="admin-input"></label>
+          <label class="text-sm sm:col-span-2">Introduction<textarea name="summary" rows="4" class="admin-input"></textarea></label>
+          <label class="text-sm">Email<input name="email" type="email" class="admin-input"></label>
+          <label class="text-sm">Phone<input name="phone" class="admin-input"></label>
+          <label class="text-sm">GitHub URL<input name="github" type="url" class="admin-input"></label>
+          <label class="text-sm">LinkedIn URL<input name="linkedin" type="url" class="admin-input"></label>
+          <label class="text-sm sm:col-span-2">Profile photo<input name="photo" type="file" accept="image/*" class="block mt-2 text-slate-300"></label>
+        </div>
+        <button class="save-button">Save profile</button>
+      </form>
+      <div id="lists" class="grid lg:grid-cols-2 gap-6">
+        <section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+          <h2 class="text-xl font-semibold">Experience</h2><div id="experience-list" class="space-y-3 my-4"></div>
+          <button data-add="experience" class="add-button">+ Add experience</button>
+        </section>
+        <section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+          <h2 class="text-xl font-semibold">Certifications</h2><div id="certifications-list" class="space-y-3 my-4"></div>
+          <button data-add="certifications" class="add-button">+ Add certification</button>
+        </section>
+      </div>
+      <button id="save-all" class="rounded-lg bg-teal-400 text-slate-950 font-semibold px-5 py-3">Save changes</button>
+    </section>
+  </main>
+<style>
+.admin-input{display:block;width:100%;margin-top:.35rem;border-radius:.5rem;background:#0f172a;border:1px solid #334155;padding:.7rem;color:#f1f5f9}
+.save-button,.add-button{border-radius:.5rem;background:#2dd4bf;color:#020617;font-weight:600;padding:.65rem 1rem}
+.entry{border:1px solid #334155;border-radius:.75rem;padding:1rem}.entry input,.entry textarea{display:block;width:100%;margin:.4rem 0 .7rem;border-radius:.4rem;background:#0f172a;border:1px solid #334155;padding:.6rem;color:#f1f5f9}
+</style>
+<script src="admin-config.js"></script><script src="admin.js"></script>
+</body></html>

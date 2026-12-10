@@ -18,6 +18,7 @@
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -140,11 +141,11 @@
             <div class="flex-1 flex flex-col items-start">
                 <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-950/60 border border-teal-800/50 text-teal-400 font-mono text-xs mb-6">
                     <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
-                    Python Django & Backend Engineer
+                    <span data-portfolio="title">Python Django & Backend Engineer</span>
                 </div>
                 
                 <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight mb-4 gradient-text">
-                    Chinmay Pendke.
+                    <span data-portfolio="name">Chinmay Pendke</span>.
                 </h1>
                 
                 <!-- Dynamic Typing Effect Target -->
@@ -153,17 +154,17 @@
                 </h2>
                 
                 <p class="max-w-2xl text-slate-400 text-lg leading-relaxed mb-8">
-                    Python Django Developer with 7 months of full-time backend internship experience[cite: 1] engineering scalable RESTful APIs, LLM integrations, and optimized PostgreSQL architectures. Specialized in cutting query latencies and enforcing zero-trust security with JWT and RBAC.
+                    <span data-portfolio="summary">Python Django Developer with 7 months of full-time backend internship experience engineering scalable RESTful APIs, LLM integrations, and optimized PostgreSQL architectures. Specialized in cutting query latencies and enforcing zero-trust security with JWT and RBAC.</span>
                 </p>
                 
                 <div class="flex flex-wrap gap-4">
-                    <a href="mailto:pendkechinmay@gmail.com" class="px-6 py-3 bg-teal-400 text-slate-950 font-semibold rounded-xl hover:bg-teal-300 shadow-lg shadow-teal-500/10 transition transform hover:-translate-y-1 active:scale-95 flex items-center gap-2">
+                    <a data-portfolio-link="email" href="mailto:pendkechinmay@gmail.com" class="px-6 py-3 bg-teal-400 text-slate-950 font-semibold rounded-xl hover:bg-teal-300 shadow-lg shadow-teal-500/10 transition transform hover:-translate-y-1 active:scale-95 flex items-center gap-2">
                         <i class="fa-solid fa-envelope"></i> Email Me
                     </a>
-                    <a href="https://github.com/chinmay2023" target="_blank" class="px-6 py-3 bg-slate-900 border border-slate-800 rounded-xl font-medium text-slate-300 hover:border-teal-400/50 hover:bg-slate-800/80 transition transform hover:-translate-y-1 active:scale-95 flex items-center gap-2">
+                    <a data-portfolio-link="github" href="https://github.com/chinmay2023" target="_blank" class="px-6 py-3 bg-slate-900 border border-slate-800 rounded-xl font-medium text-slate-300 hover:border-teal-400/50 hover:bg-slate-800/80 transition transform hover:-translate-y-1 active:scale-95 flex items-center gap-2">
                         <i class="fa-brands fa-github"></i> GitHub
                     </a>
-                    <a href="https://www.linkedin.com/in/chinmay-pendke-a99701247/" target="_blank" class="px-6 py-3 bg-slate-900 border border-slate-800 rounded-xl font-medium text-slate-300 hover:border-teal-400/50 hover:bg-slate-800/80 transition transform hover:-translate-y-1 active:scale-95 flex items-center gap-2">
+                    <a data-portfolio-link="linkedin" href="https://www.linkedin.com/in/chinmay-pendke-a99701247/" target="_blank" class="px-6 py-3 bg-slate-900 border border-slate-800 rounded-xl font-medium text-slate-300 hover:border-teal-400/50 hover:bg-slate-800/80 transition transform hover:-translate-y-1 active:scale-95 flex items-center gap-2">
                         <i class="fa-brands fa-linkedin"></i> LinkedIn
                     </a>
                 </div>
@@ -173,7 +174,7 @@
             <div class="relative group animate-profile-float shrink-0">
                 <div class="absolute -inset-1.5 bg-gradient-to-r from-teal-400 via-cyan-500 to-indigo-500 rounded-full blur-md opacity-70 group-hover:opacity-100 transition duration-500 animate-border-spin"></div>
                 <div class="relative p-1 bg-slate-950 rounded-full">
-                    <img src="profile.jpg.jpeg" alt="Chinmay Pendke" class="w-52 h-52 sm:w-64 sm:h-64 object-cover rounded-full border-2 border-teal-400/50 shadow-2xl transition-transform duration-500 group-hover:scale-105">
+                    <img data-portfolio="photoUrl" src="profile.jpg.jpeg" alt="Chinmay Pendke" class="w-52 h-52 sm:w-64 sm:h-64 object-cover rounded-full border-2 border-teal-400/50 shadow-2xl transition-transform duration-500 group-hover:scale-105">
                 </div>
             </div>
 
@@ -301,7 +302,7 @@
                         <ul class="text-slate-400 text-sm leading-relaxed mb-6 space-y-2">
                             <li class="flex items-start gap-2">
                                 <i class="fa-solid fa-angle-right text-teal-400 mt-1"></i>
-                                <span>Architected real-time video processing pipeline using OpenCV & Django, reaching 95%+ facial identification accuracy[cite: 1].</span>
+                                <span>Architected real-time video processing pipeline using OpenCV & Django, reaching 95%+ facial identification accuracy.</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="fa-solid fa-angle-right text-teal-400 mt-1"></i>
@@ -327,11 +328,11 @@
                         <ul class="text-slate-400 text-sm leading-relaxed mb-6 space-y-2">
                             <li class="flex items-start gap-2">
                                 <i class="fa-solid fa-angle-right text-teal-400 mt-1"></i>
-                                <span>Engineered complete REST API infrastructure for user accounts, product catalogs, and cart logic handling 50+ concurrent requests[cite: 1].</span>
+                                <span>Engineered complete REST API infrastructure for user accounts, product catalogs, and cart logic handling 50+ concurrent requests.</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="fa-solid fa-angle-right text-teal-400 mt-1"></i>
-                                <span>Secured checkout and donation modules with JWT token authentication pairs and role-based permissions[cite: 1].</span>
+                                <span>Secured checkout and donation modules with JWT token authentication pairs and role-based permissions.</span>
                             </li>
                         </ul>
                     </div>
@@ -382,34 +383,68 @@
                 <h2 class="text-3xl font-bold text-slate-100 mt-1">Work Experience</h2>
             </div>
 
-            <div class="glass-card p-8 rounded-2xl">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
-                    <h3 class="text-2xl font-bold text-slate-100">Python Backend Developer Intern</h3>
-                    <span class="font-mono text-xs text-teal-400 px-3 py-1 bg-teal-950/80 border border-teal-800/60 rounded-full whitespace-nowrap shrink-0">Jan 2025 – Aug 2025 (7 Months)</span>
+            <div id="experience-list" class="space-y-8">
+                <!-- Current Role: Wiriya Technology Pvt Ltd -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
+                        <h3 class="text-2xl font-bold text-slate-100">Full Stack Developer</h3>
+                        <span class="font-mono text-xs text-teal-400 px-3 py-1 bg-teal-950/80 border border-teal-800/60 rounded-full whitespace-nowrap shrink-0">Sep 2026 – Present</span>
+                    </div>
+                    <p class="text-slate-400 font-medium mb-6">Wiriya Technology Pvt Ltd • Pune, Maharashtra</p>
+                    <ul class="space-y-4 text-slate-300 text-sm leading-relaxed">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-teal-400 mt-1"></i>
+                            <span>Engineered full-stack CRM features in PHP (Laravel) and React, building dynamic modules for lead management, customer reporting, invoicing, estimates, and quotations used in daily sales operations.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-teal-400 mt-1"></i>
+                            <span>Integrated Meta Graph API and Webhooks for real-time Facebook and Instagram Lead Ads (leadgen) capture, complete with automated round-robin lead routing, duplicate filtering, and webhook delivery logs.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-teal-400 mt-1"></i>
+                            <span>Architected a two-way WhatsApp Cloud API messaging module, enabling sales agents to send and receive customer conversations directly inside the CRM through real-time webhook pipelines.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-teal-400 mt-1"></i>
+                            <span>Implemented granular Role-Based Access Control (RBAC) and role-scoped lead visibility permissions alongside dynamic PDF generation templates for GST invoices, estimates, and quotations.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-teal-400 mt-1"></i>
+                            <span>Built biometric attendance synchronization workflows (eSSL punch-log integration) and maintained clean Git release branches across Linux and Windows production environments.</span>
+                        </li>
+                    </ul>
                 </div>
-                <p class="text-slate-400 font-medium mb-6">Tej Gyan Foundation (TGF) • Pune, Maharashtra[cite: 1]</p>
-                <ul class="space-y-4 text-slate-300 text-sm leading-relaxed">
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-teal-400 mt-1"></i>
-                        <span>Engineered 15+ production-ready REST API endpoints using Django REST Framework (DRF) to support multi-role platform access and high-concurrency user requests[cite: 1].</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-teal-400 mt-1"></i>
-                        <span>Implemented JSON Web Token (JWT) authentication and custom Role-Based Access Control (RBAC) middleware, securing 100% of protected API endpoints against unauthorized access[cite: 1].</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-teal-400 mt-1"></i>
-                        <span>Optimized complex PostgreSQL ORM database queries and indexing strategies, successfully reducing execution latency during high-volume data operations[cite: 1].</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-teal-400 mt-1"></i>
-                        <span>Architected computer vision pipelines using OpenCV integrated with Django backend services to process live video streams for a Face Detection Attendance System with 95%+ accuracy[cite: 1].</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-check text-teal-400 mt-1"></i>
-                        <span>Worked with Celery and Redis for asynchronous background tasks and conducted full application security audits[cite: 1].</span>
-                    </li>
-                </ul>
+
+                <!-- Internship: Tej Gyan Foundation -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
+                        <h3 class="text-2xl font-bold text-slate-100">Python Backend Developer Intern</h3>
+                        <span class="font-mono text-xs text-teal-400 px-3 py-1 bg-teal-950/80 border border-teal-800/60 rounded-full whitespace-nowrap shrink-0">Jan 2025 – Aug 2025 (7 Months)</span>
+                    </div>
+                    <p class="text-slate-400 font-medium mb-6">Tej Gyan Foundation (TGF) • Pune, Maharashtra</p>
+                    <ul class="space-y-4 text-slate-300 text-sm leading-relaxed">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-teal-400 mt-1"></i>
+                            <span>Engineered 15+ production-ready REST API endpoints using Django REST Framework (DRF) to support multi-role platform access and high-concurrency user requests.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-teal-400 mt-1"></i>
+                            <span>Implemented JSON Web Token (JWT) authentication and custom Role-Based Access Control (RBAC) middleware, securing 100% of protected API endpoints against unauthorized access.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-teal-400 mt-1"></i>
+                            <span>Optimized complex PostgreSQL ORM database queries and indexing strategies, successfully reducing execution latency during high-volume data operations.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-teal-400 mt-1"></i>
+                            <span>Architected computer vision pipelines using OpenCV integrated with Django backend services to process live video streams for a Face Detection Attendance System with 95%+ accuracy.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-teal-400 mt-1"></i>
+                            <span>Worked with Celery and Redis for asynchronous background tasks and conducted full application security audits.</span>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -424,7 +459,7 @@
                         <!-- MCA -->
                         <div class="glass-card p-6 rounded-2xl">
                             <h3 class="font-bold text-slate-100">Master of Computer Applications (MCA)</h3>
-                            <p class="text-slate-400 text-sm">Wainganga College of Engineering and Management, Nagpur[cite: 1]</p>
+                            <p class="text-slate-400 text-sm">Wainganga College of Engineering and Management, Nagpur</p>
                             <span class="text-xs text-teal-400 font-mono mt-2 block">Passing Year: 2026</span>
                         </div>
 
@@ -456,7 +491,7 @@
                 <div>
                     <span class="text-teal-400 font-mono text-xs uppercase tracking-widest">Verified Credentials</span>
                     <h2 class="text-2xl font-bold text-slate-100 mt-1 mb-6">Certifications</h2>
-                    <div class="space-y-6">
+                    <div id="certifications-list" class="space-y-6">
 
                         <!-- Oracle Certification Card -->
                         <div class="glass-card p-6 rounded-2xl">
@@ -567,7 +602,7 @@
                 <button id="copy-email" class="w-full text-left p-4 bg-slate-800/80 hover:bg-slate-800 rounded-xl border border-slate-700/60 flex justify-between items-center transition transform active:scale-95">
                     <div>
                         <p class="text-xs text-teal-400 font-mono">Email</p>
-                        <p class="text-sm font-semibold text-slate-200">pendkechinmay@gmail.com</p>
+                        <p data-portfolio="contactEmail" class="text-sm font-semibold text-slate-200">pendkechinmay@gmail.com</p>
                     </div>
                     <i class="fa-regular fa-copy text-slate-400"></i>
                 </button>
@@ -575,7 +610,7 @@
                 <button id="copy-phone" class="w-full text-left p-4 bg-slate-800/80 hover:bg-slate-800 rounded-xl border border-slate-700/60 flex justify-between items-center transition transform active:scale-95">
                     <div>
                         <p class="text-xs text-teal-400 font-mono">Phone</p>
-                        <p class="text-sm font-semibold text-slate-200">+91-7774999781</p>
+                        <p data-portfolio="contactPhone" class="text-sm font-semibold text-slate-200">+91-7774999781</p>
                     </div>
                     <i class="fa-regular fa-copy text-slate-400"></i>
                 </button>
@@ -717,9 +752,11 @@
                 });
             };
 
-            document.getElementById('copy-email').addEventListener('click', () => copyToClipboard('pendkechinmay@gmail.com'));
-            document.getElementById('copy-phone').addEventListener('click', () => copyToClipboard('+91-7774999781'));
+            document.getElementById('copy-email').addEventListener('click', () => copyToClipboard(document.querySelector('[data-portfolio="contactEmail"]').textContent));
+            document.getElementById('copy-phone').addEventListener('click', () => copyToClipboard(document.querySelector('[data-portfolio="contactPhone"]').textContent));
         });
     </script>
+    <script src="admin-config.js"></script>
+    <script src="portfolio-content.js"></script>
 </body>
 </html>
