@@ -1,4 +1,5 @@
 {
+  "outputDirectory": ".",
   "rewrites": [
     { "source": "/", "destination": "/portfolio.html" },
     { "source": "/admin", "destination": "/admin.html" }
