@@ -1,6 +1,6 @@
 {
   "outputDirectory": ".",
-  "installCommand": "env -u npm_config_cache_dir -u NPM_CONFIG_CACHE_DIR npm install",
+  "installCommand": "",
   "rewrites": [
     { "source": "/", "destination": "/portfolio.html" },
     { "source": "/admin", "destination": "/admin.html" }
