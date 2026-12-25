@@ -1,6 +1,6 @@
 {
   "outputDirectory": ".",
-  "installCommand": "",
+  "installCommand": "echo 'No npm dependencies required'",
   "rewrites": [
     { "source": "/", "destination": "/portfolio.html" },
     { "source": "/admin", "destination": "/admin.html" }
