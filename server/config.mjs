@@ -16,7 +16,7 @@ if (fs.existsSync(envPath)) {
 
 export const config = {
   port: Number(process.env.PORT || 3000),
-  adminEmail: process.env.ADMIN_EMAIL || '',
+  adminEmail: process.env.ADMIN_ID || process.env.ADMIN_EMAIL || '',
   adminPassword: process.env.ADMIN_PASSWORD || '',
   sessionSecret: process.env.SESSION_SECRET || ''
 };
