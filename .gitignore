@@ -1,0 +1,4 @@
+.env
+data/portfolio.json
+uploads/*
+!uploads/.gitkeep
