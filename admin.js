@@ -106,7 +106,7 @@
       content.typedSubtitle = form.elements.typedSubtitle.value.trim();
       const photo = form.elements.photo.files[0];
       if (photo) {
-        if (photo.size > 5 * 1024 * 1024) throw new Error('Image must be smaller than 5 MB.');
+        if (photo.size > 3 * 1024 * 1024) throw new Error('Image must be 3 MB or smaller for Vercel upload.');
         const data = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(',')[1]); reader.onerror = () => reject(new Error('Could not read image.')); reader.readAsDataURL(photo); });
         const uploaded = await request('/api/admin/upload', { method: 'POST', body: JSON.stringify({ name: photo.name, type: photo.type, data }) }); content.profile.photoUrl = uploaded.url;
       }
