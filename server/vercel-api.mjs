@@ -66,7 +66,14 @@ export async function savePortfolio(content) {
 }
 export async function readPortfolioHandler(req, res) {
   try { return ok(res, await readPortfolio()); }
-  catch (error) { return fail(res, error.status || 500, error.message || 'Could not load portfolio content.'); }
+  catch (error) {
+    // Vercel has no persistent local disk. Until Supabase is configured, keep
+    // the public portfolio usable from the checked-in defaults instead of
+    // returning an error that leaves dynamic sections blank.
+    const cfg = config();
+    if (error.status === 503 && (!cfg.url || !cfg.key)) return ok(res, defaultContent);
+    return fail(res, error.status || 500, error.message || 'Could not load portfolio content.');
+  }
 }
 
 const validUrl = value => {

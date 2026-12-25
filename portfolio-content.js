@@ -2,6 +2,24 @@
   const esc = value => String(value || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const safeUrl = value => { try { const url = new URL(value, location.origin); return ['https:', 'http:', 'mailto:'].includes(url.protocol) ? url.href : ''; } catch { return ''; } };
   const link = (url, label, classes) => safeUrl(url) ? `<a href="${esc(safeUrl(url))}" target="_blank" rel="noreferrer" class="${classes}">${label}</a>` : '';
+  const defaultSubtitle = 'Building robust APIs, microservices, & backend architectures.';
+  const subtitle = document.getElementById('typed-subtitle');
+  let subtitleTimer;
+  let activeSubtitle = '';
+  const typeSubtitle = value => {
+    if (!subtitle) return;
+    const text = String(value || defaultSubtitle);
+    if (text === activeSubtitle) return;
+    clearInterval(subtitleTimer);
+    activeSubtitle = text;
+    subtitle.textContent = '';
+    let index = 0;
+    subtitleTimer = setInterval(() => {
+      subtitle.textContent += text[index++];
+      if (index >= text.length) clearInterval(subtitleTimer);
+    }, 38);
+  };
+  typeSubtitle(defaultSubtitle);
   fetch('/api/portfolio', { cache: 'no-store' }).then(response => { if (!response.ok) throw new Error('Could not load portfolio content'); return response.json(); }).then(content => {
     const profile = content.profile || {};
     for (const key of ['name', 'title', 'summary', 'photoUrl']) {
@@ -14,7 +32,7 @@
     if (profile.title && profile.name) document.title = `${profile.name} | ${profile.title}`;
     const ogTitle = document.querySelector('meta[property="og:title"]'); if (ogTitle && profile.title && profile.name) ogTitle.content = `${profile.name} | ${profile.title}`;
     const ogDescription = document.querySelector('meta[property="og:description"]'); if (ogDescription && profile.summary) ogDescription.content = profile.summary;
-    const subtitle = document.getElementById('typed-subtitle'); if (subtitle) subtitle.textContent = content.typedSubtitle || '';
+    typeSubtitle(content.typedSubtitle || defaultSubtitle);
     for (const key of ['email', 'github', 'linkedin']) {
       const href = key === 'email'
         ? (profile.email ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}` : '')
