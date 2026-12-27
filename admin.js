@@ -1,8 +1,15 @@
 (() => {
   const $ = id => document.getElementById(id);
   const login = $('login'), editor = $('editor'), status = $('status'), logout = $('logout');
+  const saveToast = $('save-toast');
+  let saveToastTimer;
   let content;
   const say = (message, error = false) => { status.textContent = message; status.className = error ? 'status error' : 'status'; };
+  const showSavedToast = () => {
+    saveToast.classList.add('show');
+    clearTimeout(saveToastTimer);
+    saveToastTimer = setTimeout(() => saveToast.classList.remove('show'), 3200);
+  };
   const request = async (url, options = {}) => {
     const response = await fetch(url, { credentials: 'same-origin', ...options, headers: { ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...options.headers } });
     const data = await response.json().catch(() => ({}));
@@ -110,7 +117,7 @@
         const data = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(',')[1]); reader.onerror = () => reject(new Error('Could not read image.')); reader.readAsDataURL(photo); });
         const uploaded = await request('/api/admin/upload', { method: 'POST', body: JSON.stringify({ name: photo.name, type: photo.type, data }) }); content.profile.photoUrl = uploaded.url;
       }
-      await request('/api/admin/portfolio', { method: 'PUT', body: JSON.stringify(content) }); updateStats(); say('Saved. Your public portfolio now shows these changes.');
+      await request('/api/admin/portfolio', { method: 'PUT', body: JSON.stringify(content) }); updateStats(); say('Saved. Your public portfolio now shows these changes.'); showSavedToast();
     } catch (error) { say(error.message, true); } finally { button.disabled = false; }
   });
   request('/api/admin/session').then(session => session.authenticated ? openEditor() : say('Sign in with the admin credentials configured in .env.')).catch(error => say(error.message, true));
