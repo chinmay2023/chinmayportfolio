@@ -96,7 +96,6 @@
         .site-header { background: rgba(5,5,5,.82); border-color: rgba(163,163,163,.14); box-shadow: 0 10px 35px rgba(0,0,0,.24); }
         .site-header > div:first-child { max-width: 80rem; }
         .site-brand { display: inline-flex; align-items: center; gap: .8rem; padding: 0; border: 0; background: transparent; color: #f5f5f5; font-size: 1.2rem; font-weight: 650; letter-spacing: -.035em; cursor: pointer; }
-        .site-mark { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border: 1px solid rgba(110,231,199,.35); border-radius: .75rem; background: rgba(110,231,199,.07); color: var(--portfolio-mint); font: 700 .75rem ui-monospace,monospace; letter-spacing: .02em; }
         .site-brand-name { color: #f5f5f5; }
         .site-brand-name span { color: #a3a3a3; font-weight: 500; }
         .nav-link { position: relative; padding: .45rem 0; }
@@ -127,7 +126,6 @@
         a:focus-visible, button:focus-visible { outline: 2px solid var(--portfolio-mint); outline-offset: 3px; }
         @media (max-width: 767px) {
             .site-brand { font-size: 1.08rem; }
-            .site-mark { width: 2.25rem; height: 2.25rem; }
             .hero-section { min-height: unset; padding-top: 3.2rem; padding-bottom: 4rem; gap: 2.2rem; }
             .hero-section > div:first-child { align-items: center; text-align: center; }
             .hero-section .flex.flex-wrap.gap-4 { justify-content: center; }
@@ -148,8 +146,8 @@
     <!-- Navigation Bar -->
     <header class="site-header fixed top-0 w-full backdrop-blur-md border-b z-50">
         <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <button type="button" class="site-brand hover:opacity-80 transition" aria-label="Chinmay Pendke">
-                <span class="site-mark">CP</span><span class="site-brand-name">Chinmay <span>Pendke</span></span>
+            <button type="button" class="site-brand hover:opacity-80 transition" aria-label="Back to top">
+                <span class="site-brand-name">Chinmay <span>Pendke</span></span>
             </button>
 
             <!-- Navigation Links -->
@@ -198,7 +196,7 @@
                 </h1>
                 
                 <!-- Dynamic Typing Effect Target -->
-                <h2 class="text-2xl sm:text-4xl font-bold text-neutral-400 mb-6 min-h-[48px]">
+                <h2 class="text-2xl sm:text-4xl font-bold text-neutral-400 mb-6 h-24">
                     <span id="typed-subtitle"></span><span class="border-r-2 border-teal-400 animate-pulse ml-1">&nbsp;</span>
                 </h2>
                 
@@ -637,9 +635,14 @@
             </div>
         </section>
 
-        <footer class="portfolio-footer flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-neutral-800/70 py-8 text-xs text-neutral-500">
-            <span>Designed & built with care.</span>
-            <a href="#about" class="text-teal-400 hover:text-teal-300 transition">Back to top <i class="fa-solid fa-arrow-up ml-1"></i></a>
+        <footer class="portfolio-footer flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neutral-800/70 py-8 text-xs text-neutral-500">
+            <p class="text-center sm:text-left">© 2026 Chinmay Pendke · Designed &amp; built with care.</p>
+            <nav aria-label="Footer links" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+                <a data-portfolio-link="email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pendkechinmay%40gmail.com" class="hover:text-teal-400 transition">Email</a>
+                <a data-portfolio-link="github" href="https://github.com/chinmay2023" class="hover:text-teal-400 transition">GitHub</a>
+                <a data-portfolio-link="linkedin" href="https://www.linkedin.com/in/chinmay-pendke-a99701247/" class="hover:text-teal-400 transition">LinkedIn</a>
+                <a href="#about" class="text-teal-400 hover:text-teal-300 transition">Back to top <i class="fa-solid fa-arrow-up ml-1"></i></a>
+            </nav>
         </footer>
 
     </main>
@@ -662,6 +665,14 @@
                     <i class="fa-solid fa-arrow-up-right-from-square text-neutral-400"></i>
                 </a>
 
+                <a href="tel:+917774999781" class="w-full text-left p-4 bg-neutral-800/80 hover:bg-neutral-800 rounded-xl border border-neutral-700/60 flex justify-between items-center transition transform active:scale-95">
+                    <div>
+                        <p class="text-xs text-teal-400 font-mono">Phone</p>
+                        <p class="text-sm font-semibold text-neutral-200">+91 77749 99781</p>
+                    </div>
+                    <i class="fa-solid fa-phone text-neutral-400"></i>
+                </a>
+
                 <a id="contact-linkedin-link" data-portfolio-link="linkedin" href="https://www.linkedin.com/in/chinmay-pendke-a99701247/" target="_blank" rel="noopener noreferrer" class="w-full text-left p-4 bg-neutral-800/80 hover:bg-neutral-800 rounded-xl border border-neutral-700/60 flex justify-between items-center transition transform active:scale-95">
                     <div>
                         <p class="text-xs text-teal-400 font-mono">LinkedIn</p>
@@ -675,7 +686,17 @@
 
     <!-- Integrated JavaScript -->
     <script>
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        const resetPortfolioScroll = () => window.scrollTo(0, 0);
+        window.addEventListener('pageshow', resetPortfolioScroll);
         document.addEventListener('DOMContentLoaded', () => {
+            resetPortfolioScroll();
+            document.querySelector('.site-brand')?.addEventListener('click', (event) => {
+                event.preventDefault();
+                event.currentTarget.blur();
+                if (window.scrollY <= 1) return;
+                window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            });
 
             // 1. Mouse Follower Radial Glow Effect
             const glow = document.getElementById('cursor-glow');
