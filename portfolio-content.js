@@ -29,10 +29,12 @@
           const source = safeUrl(profile[key]);
           if (key === 'photoUrl') {
             if (profile.name) el.alt = profile.name;
-            if (!source) return;
-            el.onload = () => el.classList.remove('opacity-0');
-            el.onerror = () => el.classList.add('opacity-0');
-            el.src = source;
+            if (!source || source === el.currentSrc) return;
+            const replacement = new Image();
+            replacement.fetchPriority = 'high';
+            replacement.decoding = 'async';
+            replacement.onload = () => { el.src = source; };
+            replacement.src = source;
           } else if (source) el.src = source;
         }
         else el.textContent = profile[key];
