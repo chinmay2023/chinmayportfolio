@@ -9,7 +9,7 @@ export const defaultContent = {
     name: 'Chinmay Pendke', title: 'Python Django & Backend Engineer',
     summary: 'Python Django Developer with 7 months of full-time backend internship experience engineering scalable RESTful APIs, LLM integrations, and optimized PostgreSQL architectures. Specialized in cutting query latencies and enforcing zero-trust security with JWT and RBAC.',
     email: 'pendkechinmay@gmail.com',
-    github: 'https://github.com/chinmay2023', linkedin: 'https://www.linkedin.com/in/chinmay-pendke-a99701247/', photoUrl: 'profile.jpg.jpeg'
+    github: 'https://github.com/chinmay2023', linkedin: 'https://www.linkedin.com/in/chinmay-pendke-a99701247/', photoUrl: ''
   },
   experience: [
     { role: 'Full Stack Developer', company: 'Wiriya Technology Pvt Ltd', location: 'Pune, Maharashtra', period: 'Sep 2026 – Present', description: 'Engineered full-stack CRM features in PHP (Laravel) and React, building dynamic modules for lead management, customer reporting, invoicing, estimates, and quotations used in daily sales operations.\nIntegrated Meta Graph API and Webhooks for real-time Facebook and Instagram Lead Ads capture, with automated round-robin lead routing, duplicate filtering, and webhook delivery logs.\nArchitected a two-way WhatsApp Cloud API messaging module, enabling sales agents to send and receive customer conversations directly inside the CRM.\nImplemented granular Role-Based Access Control (RBAC), role-scoped lead visibility, and dynamic PDF generation templates for GST invoices, estimates, and quotations.\nBuilt biometric attendance synchronization workflows and maintained Git release branches across Linux and Windows production environments.' },
