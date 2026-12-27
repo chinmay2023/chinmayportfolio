@@ -25,7 +25,16 @@
     for (const key of ['name', 'title', 'summary', 'photoUrl']) {
       if (!profile[key]) continue;
       document.querySelectorAll(`[data-portfolio="${key}"]`).forEach(el => {
-        if (el instanceof HTMLImageElement) { el.src = safeUrl(profile[key]) || el.src; if (key === 'photoUrl' && profile.name) el.alt = profile.name; }
+        if (el instanceof HTMLImageElement) {
+          const source = safeUrl(profile[key]);
+          if (key === 'photoUrl') {
+            if (profile.name) el.alt = profile.name;
+            if (!source) return;
+            el.onload = () => el.classList.remove('opacity-0');
+            el.onerror = () => el.classList.add('opacity-0');
+            el.src = source;
+          } else if (source) el.src = source;
+        }
         else el.textContent = profile[key];
       });
     }
